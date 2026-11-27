@@ -1,0 +1,160 @@
+/* Déclaration de la base : initialisation minimale */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button {
+    font: inherit;
+}
+
+/* Les variables, les couleurs de style */
+
+:root {
+
+    --dark-cyan : hsl(158, 36%, 37%);
+    --cream : hsl(30, 38%, 92%);
+    --very-dark-blue : hsl(212, 21%, 14%);
+    --dark-greyish : hsl(228, 12%, 48%);
+    --white : hsl(0, 0%, 100%);
+    /* Couleur du survol: visible sur active-state.jpg */
+    --darkgreen : hsl(158, 42%, 18%);
+    --radius: 10px;
+}
+
+/* 3 : La page front cream et la carte au centre */
+
+body {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dark-greyish);
+    background-color: var(--cream);
+}
+
+main {
+    /* toute la hauteur de la fenêtre car centrée */
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 1rem;
+}
+
+/* La carte pour le mobile d'abord : La photo au dessus du texte */
+.card {
+    width: 100%;
+    max-width: 21.5rem; /* 343px */
+    background-color: var(--white);
+    border-radius: var(--radius)
+}
+
+.card-badge {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-category {
+    margin: 0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+.card-title {
+    margin: 0.75rem 0 1rem;
+    font-family: "Fraunces", sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--very-dark-blue);
+}
+
+.card-text {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Les deux prix alignés sue leur base */
+.card-price {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 1.5rem 0 1.25rem;
+}
+
+.price-now {
+    font-family: "Fraunces", sans-serif ;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-cyan);
+}
+
+.price-old {
+    font-size: 0.0125rem;
+}
+
+/* Les bouttons */
+
+.card-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--dark-cyan);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.card-button:hover,
+.card-button:focus-visible {
+    background-color: var(--darkgreen);
+}
+
+/* Ecran marge - la photo bascule sur la gauche et le texte sur la droite */
+
+@media (min-width: 48rem) {
+    .card {
+        max-width: 37.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* La photo à les coins arrondi de gauche */
+    .card-image {
+        height: 100%;
+        border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .card-text {
+        margin-bottom: 0;
+    }
+
+    .card-price {
+        margin: 1.75rem 0 1.05rem;
+    }
+}
